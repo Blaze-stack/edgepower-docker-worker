@@ -1,0 +1,51 @@
+{
+  "worker_id": "edgepower-worker-dev-01",
+  "docker_binary": "docker",
+  "default_limits": {
+    "cpus": 1.0,
+    "memory": "512m",
+    "pids_limit": 128,
+    "timeout_seconds": 120,
+    "output_limit_bytes": 1048576,
+    "artifact_limit_bytes": 10485760
+  },
+  "network_policy": {
+    "mode": "none",
+    "allowed_modes": ["none"],
+    "submit_results": true
+  },
+  "allowlisted_images": {
+    "python:3.12-alpine": {
+      "max_limits": {
+        "cpus": 2.0,
+        "memory": "1g",
+        "pids_limit": 256,
+        "timeout_seconds": 600,
+        "output_limit_bytes": 2097152,
+        "artifact_limit_bytes": 52428800
+      },
+      "tasks": {
+        "python-version": {
+          "command": ["python", "--version"],
+          "artifact_paths": []
+        },
+        "edgepower-safe-demo": {
+          "command": [
+            "python",
+            "-c",
+            "from pathlib import Path; import platform; p=Path('/tmp/edgepower-artifacts'); p.mkdir(parents=True, exist_ok=True); (p/'platform.txt').write_text(platform.platform(), encoding='utf-8'); print('artifact ready')"
+          ],
+          "artifact_paths": ["/tmp/edgepower-artifacts"]
+        }
+      }
+    }
+  },
+  "coordinator": {
+    "submit_url": "https://coordinator.example.invalid/api/v1/worker-results",
+    "bearer_token": "REDACTED_REPLACE_WITH_WORKER_TOKEN",
+    "hmac_secret": "REDACTED_GENERATE_A_LONG_RANDOM_SECRET",
+    "key_id": "dev-worker-key-01",
+    "timeout_seconds": 10,
+    "include_output": false
+  }
+}

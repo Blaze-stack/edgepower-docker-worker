@@ -1,0 +1,16 @@
+{
+  "job_id": "demo-001",
+  "task_id": "python-version",
+  "image": "python:3.12-alpine",
+  "parameters": {
+    "requester": "local-demo"
+  },
+  "requested_limits": {
+    "cpus": 1.0,
+    "memory": "256m",
+    "pids_limit": 64,
+    "timeout_seconds": 30,
+    "output_limit_bytes": 262144,
+    "artifact_limit_bytes": 1048576
+  }
+}
